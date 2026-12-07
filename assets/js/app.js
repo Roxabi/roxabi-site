@@ -123,12 +123,14 @@
     var defs =
       '<defs>' +
       '<radialGradient id="fbCore" cx="50%" cy="50%" r="50%">' +
-      '<stop offset="0%" stop-color="#fde68a"/><stop offset="35%" stop-color="#fbbf24"/>' +
-      '<stop offset="100%" stop-color="#f0b429" stop-opacity="0.25"/></radialGradient>' +
+      '<stop offset="0%" class="s-hi"/><stop offset="35%" class="s-mid"/>' +
+      '<stop offset="100%" class="s-amber" stop-opacity="0.25"/></radialGradient>' +
       '<filter id="fbBloom" x="-80%" y="-80%" width="260%" height="260%">' +
       '<feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
       '<radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">' +
-      '<stop offset="0%" stop-color="#f0b429" stop-opacity="0.35"/><stop offset="70%" stop-color="#f0b429" stop-opacity="0"/></radialGradient>' +
+      '<stop offset="0%" class="s-amber" stop-opacity="0.35"/><stop offset="70%" class="s-amber" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="isoShadow" cx="50%" cy="50%" r="50%">' +
+      '<stop offset="0%" class="s-shadow" stop-opacity="0.34"/><stop offset="100%" class="s-shadow" stop-opacity="0"/></radialGradient>' +
       '</defs>';
 
     function iso(gx, gy) { return [GCX + (gx - gy) * TW, GCY + (gx + gy) * TH]; }
@@ -160,17 +162,18 @@
       var t = 'translate(' + o.x.toFixed(1) + ',' + o.y.toFixed(1) + ') scale(' + o.s + ') translate(-32,-32)';
       var id = o.core ? ' id="isoCore"' : '';
       var s = '<g' + id + ' transform="' + t + '">';
+      s += '<ellipse class="shadow" cx="28" cy="46" rx="25" ry="10" fill="url(#isoShadow)"/>';
       if (o.core) s += '<ellipse cx="32" cy="34" rx="30" ry="20" fill="url(#coreGlow)"/>';
-      s += '<polygon points="12,22 32,32 32,52 12,42" fill="#11161d"/>';
-      s += '<polygon points="52,22 52,42 32,52 32,32" fill="#171e27"/>';
-      s += '<polygon points="32,12 52,22 32,32 12,22" fill="#1c2431"/>';
+      s += '<polygon class="f-l" points="12,22 32,32 32,52 12,42"/>';
+      s += '<polygon class="f-r" points="52,22 52,42 32,52 32,32"/>';
+      s += '<polygon class="f-t" points="32,12 52,22 32,32 12,22"/>';
       if (o.core) {
         s += '<ellipse cx="32" cy="22" rx="9" ry="5" fill="url(#fbCore)" filter="url(#fbBloom)" opacity="0.9"/>';
-        s += '<polygon points="32,16 44,22 32,28 20,22" fill="url(#fbCore)" stroke="#fbbf24" stroke-width="0.8" filter="url(#fbBloom)"/>';
+        s += '<polygon class="core-top" points="32,16 44,22 32,28 20,22" fill="url(#fbCore)" stroke-width="0.8" filter="url(#fbBloom)"/>';
       } else {
-        s += '<circle cx="32" cy="22" r="2" fill="#f0b429" opacity="0.8"/>';
+        s += '<circle class="pip" cx="32" cy="22" r="2" opacity="0.8"/>';
       }
-      return s + '</g>';   // no amber edge outline — cube reads via its three face shades
+      return s + '</g>';   // faces carry the shading; the light theme adds a thin ink edge (styles.css)
     }
 
     var topCubes = topMods.slice().sort(byY).map(cube).join('');
@@ -201,7 +204,7 @@
       var tStop = bottom ? Math.max(0.3, Math.min(0.92, 1 - BOT_STOP_DIST / D)) : 1;
       for (var j = 0; j < DOTS_PER_EDGE; j++) {
         var c = document.createElementNS(SVGNS, 'circle');
-        c.setAttribute('r', DOT_R); c.setAttribute('fill', '#f0b429');
+        c.setAttribute('r', DOT_R); c.setAttribute('class', 'pt');
         layer.appendChild(c);
         particles.push({ mod: mod, bottom: bottom, tStop: tStop, t: (j / DOTS_PER_EDGE) * tStop,
                          speed: BASE_SPEED + j * 0.0004 + idx * 0.0001, el: c });

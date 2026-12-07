@@ -116,19 +116,19 @@ code, .mono { font-family: var(--font-mono); }
 
 /* ── Hero ─────────────────────────────────────────────── */
 .hero { position: relative; overflow: hidden; min-height: 100vh; min-height: 100dvh; padding-block: clamp(64px, 12vw, 140px); text-align: center; }
-/* Light: warm amber radial in from the right. */
-:root[data-theme="light"] .hero { background: radial-gradient(ellipse 100% 120% at 100% 50%, rgba(217,119,6,.12), transparent 70%); }
+/* Light: amber pool behind the hub diagram, as in dark, a touch stronger on paper. */
+:root[data-theme="light"] .hero { background: radial-gradient(ellipse 78% 88% at 70% 42%, rgba(217,119,6,.11), transparent 72%); }
 /* Dark: subtle amber pool behind the hub diagram. */
 :root[data-theme="dark"] .hero { background: radial-gradient(ellipse 78% 88% at 70% 42%, rgba(240,180,41,.09), transparent 72%); }
 .hero::after { /* vignette: settle the diagram into the page with darker edges */
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: radial-gradient(ellipse 72% 62% at 50% 44%, transparent 22%, var(--bg) 78%);
 }
-/* Kinetic-grid shader canvas — behind the vignette + content. Dark theme only:
-   the shader carries its own near-black backdrop, so hide it in light to stop it
-   bleeding dark over the right of the hero (also covers a runtime dark→light toggle). */
+/* Hero shader canvas — behind the vignette + content. A shader that paints a light
+   palette marks the canvas `data-light` (kinetic-grid does); any other shader carries
+   a near-black backdrop, so it stays hidden in light (also on a runtime toggle). */
 #hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: .55; }
-:root[data-theme="light"] #hero-bg { display: none; }
+:root[data-theme="light"] #hero-bg:not([data-light]) { display: none; }
 .hero .wrap { position: relative; z-index: 2; max-width: 1280px; }
 .hero h1 { margin-block: var(--s-lg) var(--s-md); font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.07; text-wrap: balance; }
 .hero .lead { font-size: 1.25rem; max-width: 620px; margin-inline: auto; }
@@ -139,7 +139,31 @@ code, .mono { font-family: var(--font-mono); }
 #iso .grid-line { stroke: var(--border); stroke-width: 1; }
 #iso .link { stroke: var(--border); stroke-opacity: .55; stroke-width: 1.2; fill: none; stroke-linecap: round; }
 #iso .mlabel { font-family: var(--font-mono); font-size: 9.5px; fill: var(--text-muted); letter-spacing: .02em; }
-#iso .clabel { font-family: var(--font-mono); font-size: 9px; fill: var(--accent); letter-spacing: .04em; }
+#iso .clabel { font-family: var(--font-mono); font-size: 9px; fill: var(--iso-label); letter-spacing: .04em; }
+/* iso palette — dark: slate blocks lit amber; light: paper blocks inked on cream,
+   same light direction (top lightest, left darkest). */
+#iso {
+  --iso-face-l: #11161d; --iso-face-r: #171e27; --iso-face-t: #1c2431; --iso-edge: none;
+  --iso-amber: #f0b429; --iso-core-hi: #fde68a; --iso-core-mid: #fbbf24; --iso-label: var(--accent);
+}
+:root[data-theme="light"] #iso {
+  --iso-face-l: #dad1c5; --iso-face-r: #ebe5dc; --iso-face-t: #fdfcfa; --iso-edge: #c4bbb2;
+  --iso-amber: #d97706; --iso-core-hi: #fcd34d; --iso-core-mid: #f59e0b;
+  --iso-label: var(--accent-hover); /* 9px label over the amber pool: --accent misses 4.5:1 */
+}
+/* Paper blocks need a contact shadow to sit on the grid; dark blocks need none. */
+#iso .shadow { display: none; }
+:root[data-theme="light"] #iso .shadow { display: inline; }
+#iso .s-shadow { stop-color: #6b5a48; }
+#iso .f-l { fill: var(--iso-face-l); }
+#iso .f-r { fill: var(--iso-face-r); }
+#iso .f-t { fill: var(--iso-face-t); }
+#iso .f-l, #iso .f-r, #iso .f-t { stroke: var(--iso-edge); stroke-width: .6; stroke-linejoin: round; }
+#iso .pip, #iso .pt { fill: var(--iso-amber); }
+#iso .core-top { stroke: var(--iso-core-mid); }
+#iso .s-hi { stop-color: var(--iso-core-hi); }
+#iso .s-mid { stop-color: var(--iso-core-mid); }
+#iso .s-amber { stop-color: var(--iso-amber); }
 
 /* Scroll cue — bottom-centre of the hero, gentle bob, jumps to the first section. */
 .hero-scroll {
