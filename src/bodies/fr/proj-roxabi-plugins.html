@@ -33,7 +33,7 @@
           <li><strong>Agents</strong> — des sous-process spécialisés (un ingénieur backend, un auditeur sécurité) qu'un skill invoque pour un travail ciblé.</li>
           <li><strong>Hooks</strong> — des garde-fous qui se déclenchent à chaque appel d'outil : scan de secrets, formateur, commande de test imposée.</li>
         </ul>
-        <div class="callout"><p>Les plugins sont <strong>agnostiques au projet</strong>. Chacun lit ta stack depuis <code>.claude/stack.yml</code> au runtime — <code>{commands.test}</code>, <code>{backend.path}</code>, <code>{package_manager}</code> — donc le même <code>dev-core</code> pilote un monorepo NestJS et un service Django sans changer une ligne.</p></div>
+        <div class="callout"><p>Les plugins sont <strong>agnostiques au projet</strong>. Chacun lit ta stack depuis <code>.dev/stack.yml</code> au runtime — <code>{commands.test}</code>, <code>{backend.path}</code>, <code>{package_manager}</code> — donc le même <code>dev-core</code> pilote un monorepo NestJS et un service Django sans changer une ligne.</p></div>
         <p>L'installation tient en deux commandes : <code>claude plugin marketplace add Roxabi/roxabi-plugins</code>, puis <code>claude plugin install dev-core</code>.</p>
       </div>
 

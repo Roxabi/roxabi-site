@@ -5,7 +5,7 @@
 #   2. every check run on the head commit is completed + green
 #   3. the PR is mergeable (no conflicts) and not a draft
 #
-# Merge method: merge commit (¬squash) — see ~/projects/CLAUDE.md "Release Convention".
+# Merge method: merge commit (¬squash) — see ~/projects/ssot/conventions.ssot.md "Release Convention".
 #
 # SPLIT-TOKEN design (why two github-script steps):
 #   - The GREEN GATE must read check runs (`GET .../commits/{sha}/check-runs`). That
