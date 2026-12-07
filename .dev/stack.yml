@@ -1,4 +1,4 @@
-# .claude/stack.yml — dev-core stack configuration
+# .dev/stack.yml — dev-core stack configuration
 # Commit this file with the project. Secrets live in .env only.
 schema_version: "1.0"
 
@@ -28,6 +28,7 @@ docs:
   framework: none
   path: docs
   format: md
+  agent_entry: AGENTS.md        # agent instruction entrypoint (read explicitly, never imported)
 
 commands:
   dev: python3 -m http.server -d dist 8000

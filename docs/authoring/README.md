@@ -1,7 +1,7 @@
 # Authoring guides
 
 Step-by-step references for adding content to `roxabi-site`. Background on the
-build itself: `../../CLAUDE.md` and `../architecture/adr/0002-mini-build.md`.
+build itself: `../../AGENTS.md` and `../architecture/adr/0002-mini-build.md`.
 
 | Guide | When |
 |---|---|
