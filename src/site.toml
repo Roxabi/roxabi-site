@@ -212,15 +212,15 @@ changefreq  = "monthly"
 priority    = "0.6"
   [page.en]
   title    = "roxabi-plugins — Roxabi"
-  desc     = "roxabi-plugins is an open-source Claude Code marketplace. Its flagship, dev-core, drives the full dev lifecycle from one command — /dev and its sub-skills explained: tiers, gates, pipeline, agents."
+  desc     = "roxabi-plugins is Roxabi's open-source plugin marketplace for Oh My Pi and Claude Code. omp-build takes a GitHub issue to a merged PR; issue-triage keeps the backlog plannable from labels."
   og_title = "roxabi-plugins — Roxabi"
-  og_desc  = "Open-source Claude Code plugins. How dev-core's /dev orchestrator routes an issue through frame, spec, plan, implement, review, and ship."
+  og_desc  = "Open-source plugins for Oh My Pi and Claude Code. How omp-build frames, builds, reviews and lands an issue — and how issue-triage sizes it."
   crumb    = "roxabi-plugins"
   [page.fr]
   title    = "roxabi-plugins — Roxabi"
-  desc     = "roxabi-plugins est une marketplace Claude Code open-source. Son fer de lance, dev-core, pilote tout le cycle de dev depuis une commande — /dev et ses sous-skills expliqués : tiers, gates, pipeline, agents."
+  desc     = "roxabi-plugins est la marketplace de plugins open-source de Roxabi pour Oh My Pi et Claude Code. omp-build mène une issue GitHub jusqu'à la PR fusionnée ; issue-triage garde le backlog planifiable par labels."
   og_title = "roxabi-plugins — Roxabi"
-  og_desc  = "Plugins Claude Code open-source. Comment l'orchestrateur /dev de dev-core mène une issue de frame à spec, plan, implement, review et ship."
+  og_desc  = "Plugins open-source pour Oh My Pi et Claude Code. Comment omp-build cadre, construit, relit et fusionne une issue — et comment issue-triage la dimensionne."
   crumb    = "roxabi-plugins"
 
 [[page]]
