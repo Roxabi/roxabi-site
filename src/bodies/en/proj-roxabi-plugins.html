@@ -3,7 +3,7 @@
   <div class="wrap">
     <p class="section-label">OPEN-SOURCE PLUGINS</p>
     <h1>roxabi-plugins</h1>
-    <p class="lead prose" style="margin:var(--s-md) auto 0">The plugins Roxabi delivers its own work with, published. Two today: <code>omp-build</code> takes a GitHub issue to a merged pull request inside Oh My Pi, and <code>issue-triage</code> keeps a backlog plannable from labels and native GitHub relations alone.</p>
+    <p class="lead prose" style="margin:var(--s-md) auto 0">The plugins Roxabi delivers its own work with, published. Two today: <code>omp-build</code> takes a GitHub issue to a merged pull request inside Oh My Pi, and <code>issue-triage</code> keeps a backlog plannable with nothing but GitHub's own labels, issue types and relations.</p>
     <div class="doc-hero-tags"><span class="tag">Oh My Pi</span><span class="tag">Claude Code</span><span class="tag">Bun</span><span class="tag">AGPL-3.0</span></div>
   </div>
 </section>
@@ -32,7 +32,7 @@
             <thead><tr><th>Plugin</th><th>Runs in</th><th>What it does</th></tr></thead>
             <tbody>
               <tr><td><code>omp-build</code></td><td>Oh My Pi</td><td>Frames an issue, builds it in an isolated worktree, reviews and corrects the PR, lands it — and closes the issue only with proof.</td></tr>
-              <tr><td><code>issue-triage</code></td><td>Claude Code, Oh My Pi</td><td>Size, priority, lane and type labels, plus blocked-by and parent/child relations. No Projects V2.</td></tr>
+              <tr><td><code>issue-triage</code></td><td>Claude Code, Oh My Pi</td><td>Size, priority and lane labels, native issue types, plus blocked-by and parent/child relations. No Projects V2.</td></tr>
             </tbody>
           </table>
         </div>
@@ -128,7 +128,7 @@
               <tr><td><code>/feature pause 42</code></td><td>Stops that feature in the current session. Nothing changes remotely.</td></tr>
               <tr><td><code>/feature abandon 42</code></td><td>Revokes the mandate. Steps that re-read it afterwards stop.</td></tr>
               <tr><td><code>/feature init</code></td><td>Previews what adopting omp-build would add to a repository. Applying it takes an explicit operator approval.</td></tr>
-              <tr><td><code>/dev-review</code> · <code>/dev-fix</code></td><td>Review, or correct, any open PR head on their own, outside a feature.</td></tr>
+              <tr><td><code>/dev-review</code> · <code>/dev-fix</code></td><td>Review an open PR into the default branch, or correct it after a current review, on their own, outside a feature. <code>/dev-fix</code> refuses PRs from forks.</td></tr>
               <tr><td><code>/ci-watch</code></td><td>Watches the checks, then the merge.</td></tr>
               <tr><td><code>/promote</code> · <code>/cleanup</code></td><td>Optional tail: promotion with its changelog for repos on a staging train; guarded removal of stale worktrees, branches kept.</td></tr>
             </tbody>
@@ -146,7 +146,7 @@
           <li><strong>Write risky content</strong> — hardcoded secrets, SQL-injection or command-injection patterns.</li>
         </ul>
         <div class="callout"><p>The guard is on only in repositories that declare their stack in <code>.dev/stack.yml</code> (or <code>.dev/dev-core.yml</code>); elsewhere it stays out of the way and says so once. Content above 256 KB is not scanned.</p></div>
-        <p>omp-build ships seven authored agent profiles; the session picks the ones a change needs. Judgment agents run on the operator's <code>review</code> model role, so the reviewer can be a different model from the one that wrote the code.</p>
+        <p>omp-build ships seven authored agent profiles; the session picks the ones a change needs. Judgment agents ask for the operator's <code>review</code> model role, so once it is mapped the reviewer can be a different model from the one that wrote the code.</p>
         <div class="tbl-wrap">
           <table class="data-table">
             <thead><tr><th>Agent</th><th>Posture</th></tr></thead>
@@ -166,14 +166,15 @@
       <div class="titre" id="sec-6">
         <span class="label">06</span>
         <h2>issue-triage</h2>
-        <p>Raw GitHub issues don't say what can be picked up. <code>issue-triage</code> adds four axes as plain labels and uses GitHub's native relations for dependencies and hierarchy. No Projects V2 board: <em>what is grabbable right now?</em> is answerable from GitHub alone.</p>
+        <p>Raw GitHub issues don't say what can be picked up. <code>issue-triage</code> sets size, priority and lane as labels, the type as the organisation's native issue type, and uses GitHub's native relations for dependencies and hierarchy. No Projects V2 board: <em>what is grabbable right now?</em> is answerable from GitHub alone.</p>
         <div class="tbl-wrap">
           <table class="data-table">
             <thead><tr><th>Axis</th><th>Values</th></tr></thead>
             <tbody>
               <tr><td><strong>Size</strong></td><td>S · M · L · XL, from κ</td></tr>
               <tr><td><strong>Priority</strong></td><td>Urgent (P0) · High (P1) · Medium (P2) · Low (P3)</td></tr>
-              <tr><td><strong>Lane, type</strong></td><td>Defined by the repository's tracker contract</td></tr>
+              <tr><td><strong>Lane</strong></td><td>Optional label from a fixed set: <code>a1</code> … <code>o</code>, <code>standalone</code></td></tr>
+              <tr><td><strong>Type</strong></td><td>Optional native issue type — <code>feat</code>, <code>fix</code>, <code>docs</code>… — refused if the organisation has not enabled it</td></tr>
               <tr><td><strong>Relations</strong></td><td>blocked-by · parent / child, as native GitHub relations</td></tr>
             </tbody>
           </table>
@@ -185,11 +186,11 @@
               <tr><td><code>/issue-triage list --untriaged</code></td><td>Issues missing a size or a priority.</td></tr>
               <tr><td><code>/issue-triage set 42 --size M --priority High</code></td><td>Sets labels on an existing issue.</td></tr>
               <tr><td><code>/issue-triage set 91 --blocked-by 117</code></td><td>Records a dependency.</td></tr>
-              <tr><td><code>/issue-triage create --title "…" --size S --parent 163</code></td><td>Files a new issue, already triaged and attached to its parent.</td></tr>
+              <tr><td><code>/issue-triage create --title "…" --size S --priority Medium --parent 163</code></td><td>Files a new issue, already triaged and attached to its parent.</td></tr>
             </tbody>
           </table>
         </div>
-        <p><code>init</code> adopts a repository: it writes a tracker contract, <code>docs/agents/issue-tracker.md</code>, only if none exists, and creates the missing labels in the contract's colours. The contract — not the plugin — is the label vocabulary. It needs an authenticated <code>gh</code>.</p>
+        <p><code>init</code> previews how a repository would be adopted: a tracker contract, <code>docs/agents/issue-tracker.md</code>, written only if none exists, and the missing labels created in the contract's colours. Nothing is written until the operator applies that preview with its digest and a separate approval. It needs an authenticated <code>gh</code>.</p>
       </div>
 
       <div class="titre" id="sec-7">

@@ -3,7 +3,7 @@
   <div class="wrap">
     <p class="section-label">PLUGINS OPEN-SOURCE</p>
     <h1>roxabi-plugins</h1>
-    <p class="lead prose" style="margin:var(--s-md) auto 0">Les plugins avec lesquels Roxabi livre son propre travail, publiés. Deux aujourd'hui : <code>omp-build</code> mène une issue GitHub jusqu'à la pull request fusionnée dans Oh My Pi, et <code>issue-triage</code> garde un backlog planifiable avec les seuls labels et relations natives de GitHub.</p>
+    <p class="lead prose" style="margin:var(--s-md) auto 0">Les plugins avec lesquels Roxabi livre son propre travail, publiés. Deux aujourd'hui : <code>omp-build</code> mène une issue GitHub jusqu'à la pull request fusionnée dans Oh My Pi, et <code>issue-triage</code> garde un backlog planifiable avec les seuls labels, types d'issue et relations de GitHub.</p>
     <div class="doc-hero-tags"><span class="tag">Oh My Pi</span><span class="tag">Claude Code</span><span class="tag">Bun</span><span class="tag">AGPL-3.0</span></div>
   </div>
 </section>
@@ -32,7 +32,7 @@
             <thead><tr><th>Plugin</th><th>Tourne dans</th><th>Ce qu'il fait</th></tr></thead>
             <tbody>
               <tr><td><code>omp-build</code></td><td>Oh My Pi</td><td>Cadre une issue, la construit dans un worktree isolé, relit et corrige la PR, la fusionne — et ne ferme l'issue qu'avec une preuve.</td></tr>
-              <tr><td><code>issue-triage</code></td><td>Claude Code, Oh My Pi</td><td>Labels de taille, priorité, lane et type, plus les relations bloqué-par et parent/enfant. Sans Projects V2.</td></tr>
+              <tr><td><code>issue-triage</code></td><td>Claude Code, Oh My Pi</td><td>Labels de taille, priorité et lane, types d'issue natifs, plus les relations bloqué-par et parent/enfant. Sans Projects V2.</td></tr>
             </tbody>
           </table>
         </div>
@@ -128,7 +128,7 @@
               <tr><td><code>/feature pause 42</code></td><td>Arrête cette feature dans la session courante. Rien ne change à distance.</td></tr>
               <tr><td><code>/feature abandon 42</code></td><td>Révoque le mandat. Les étapes qui le relisent ensuite s'arrêtent.</td></tr>
               <tr><td><code>/feature init</code></td><td>Montre ce qu'adopter omp-build ajouterait à un dépôt. L'appliquer demande une approbation explicite de l'opérateur.</td></tr>
-              <tr><td><code>/dev-review</code> · <code>/dev-fix</code></td><td>Relire, ou corriger, n'importe quel head de PR ouverte, seuls, hors d'une feature.</td></tr>
+              <tr><td><code>/dev-review</code> · <code>/dev-fix</code></td><td>Relire une PR ouverte vers la branche par défaut, ou la corriger après une revue à jour, seuls, hors d'une feature. <code>/dev-fix</code> refuse les PR venant de forks.</td></tr>
               <tr><td><code>/ci-watch</code></td><td>Suit les checks, puis la fusion.</td></tr>
               <tr><td><code>/promote</code> · <code>/cleanup</code></td><td>Queue optionnelle : promotion et son changelog pour les dépôts en train de staging ; retrait contrôlé des worktrees obsolètes, branches conservées.</td></tr>
             </tbody>
@@ -146,7 +146,7 @@
           <li><strong>Écrire du contenu à risque</strong> — secrets en dur, motifs d'injection SQL ou d'injection de commande.</li>
         </ul>
         <div class="callout"><p>Le garde-fou n'est actif que dans les dépôts qui déclarent leur stack dans <code>.dev/stack.yml</code> (ou <code>.dev/dev-core.yml</code>) ; ailleurs, il reste en retrait et le signale une fois. Un contenu de plus de 256 Ko n'est pas analysé.</p></div>
-        <p>omp-build livre sept profils d'agents rédigés ; la session choisit ceux dont un changement a besoin. Les agents de jugement tournent sur le rôle de modèle <code>review</code> de l'opérateur, si bien que le relecteur peut être un autre modèle que celui qui a écrit le code.</p>
+        <p>omp-build livre sept profils d'agents rédigés ; la session choisit ceux dont un changement a besoin. Les agents de jugement demandent le rôle de modèle <code>review</code> de l'opérateur : une fois ce rôle configuré, le relecteur peut être un autre modèle que celui qui a écrit le code.</p>
         <div class="tbl-wrap">
           <table class="data-table">
             <thead><tr><th>Agent</th><th>Posture</th></tr></thead>
@@ -166,14 +166,15 @@
       <div class="titre" id="sec-6">
         <span class="label">06</span>
         <h2>issue-triage</h2>
-        <p>Une issue GitHub brute ne dit pas ce qui peut être pris. <code>issue-triage</code> ajoute quatre axes sous forme de simples labels et s'appuie sur les relations natives de GitHub pour les dépendances et la hiérarchie. Pas de tableau Projects V2 : <em>qu'est-ce qui peut être pris maintenant ?</em> se répond depuis GitHub seul.</p>
+        <p>Une issue GitHub brute ne dit pas ce qui peut être pris. <code>issue-triage</code> pose la taille, la priorité et la lane en labels, le type en type d'issue natif de l'organisation, et s'appuie sur les relations natives de GitHub pour les dépendances et la hiérarchie. Pas de tableau Projects V2 : <em>qu'est-ce qui peut être pris maintenant ?</em> se répond depuis GitHub seul.</p>
         <div class="tbl-wrap">
           <table class="data-table">
             <thead><tr><th>Axe</th><th>Valeurs</th></tr></thead>
             <tbody>
               <tr><td><strong>Taille</strong></td><td>S · M · L · XL, tirées de κ</td></tr>
               <tr><td><strong>Priorité</strong></td><td>Urgent (P0) · High (P1) · Medium (P2) · Low (P3)</td></tr>
-              <tr><td><strong>Lane, type</strong></td><td>Définis par le contrat de suivi du dépôt</td></tr>
+              <tr><td><strong>Lane</strong></td><td>Label optionnel parmi un ensemble fixe : <code>a1</code> … <code>o</code>, <code>standalone</code></td></tr>
+              <tr><td><strong>Type</strong></td><td>Type d'issue natif optionnel — <code>feat</code>, <code>fix</code>, <code>docs</code>… — refusé si l'organisation ne l'a pas activé</td></tr>
               <tr><td><strong>Relations</strong></td><td>bloqué-par · parent / enfant, en relations natives GitHub</td></tr>
             </tbody>
           </table>
@@ -185,11 +186,11 @@
               <tr><td><code>/issue-triage list --untriaged</code></td><td>Les issues sans taille ou sans priorité.</td></tr>
               <tr><td><code>/issue-triage set 42 --size M --priority High</code></td><td>Pose les labels sur une issue existante.</td></tr>
               <tr><td><code>/issue-triage set 91 --blocked-by 117</code></td><td>Enregistre une dépendance.</td></tr>
-              <tr><td><code>/issue-triage create --title "…" --size S --parent 163</code></td><td>Crée une issue déjà triée et rattachée à son parent.</td></tr>
+              <tr><td><code>/issue-triage create --title "…" --size S --priority Medium --parent 163</code></td><td>Crée une issue déjà triée et rattachée à son parent.</td></tr>
             </tbody>
           </table>
         </div>
-        <p><code>init</code> adopte un dépôt : il écrit un contrat de suivi, <code>docs/agents/issue-tracker.md</code>, seulement s'il n'en existe pas, et crée les labels manquants aux couleurs du contrat. C'est le contrat — pas le plugin — qui fixe le vocabulaire des labels. Il faut un <code>gh</code> authentifié.</p>
+        <p><code>init</code> montre comment un dépôt serait adopté : un contrat de suivi, <code>docs/agents/issue-tracker.md</code>, écrit seulement s'il n'en existe pas, et les labels manquants créés aux couleurs du contrat. Rien n'est écrit tant que l'opérateur n'applique pas cet aperçu avec son digest et une approbation distincte. Il faut un <code>gh</code> authentifié.</p>
       </div>
 
       <div class="titre" id="sec-7">
