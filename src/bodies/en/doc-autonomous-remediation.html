@@ -64,7 +64,7 @@
             </tbody>
           </table>
         </div>
-        <p>The scanner is the standing pulse — cheap, deterministic, always on. The deep pass is the diagnosis. It ran overnight as a read-only fan-out — many agents reading, none writing — partitioning 3,291 files across eight analysis domains in twenty waves, driven by <strong>Kimi</strong>: a low-cost, long-context model routed through the LiteLLM proxy, which is what makes a 69-agent sweep affordable to run while you sleep. It surfaced 1,258 raw issues, ranked them P0–P3, and synthesised them into a committed manifest and eight domain reports. That read half has its own write-up — the companion <a href="/documentation/multi-agent-audit/">Multi-Agent Audit</a> — and its method is a reusable artefact, the <a href="https://github.com/Roxabi/roxabi-plugins/blob/staging/playbooks/multi-agent-audit-playbook.md" rel="noopener">audit playbook</a>.</p>
+        <p>The scanner is the standing pulse — cheap, deterministic, always on. The deep pass is the diagnosis. It ran overnight as a read-only fan-out — many agents reading, none writing — partitioning 3,291 files across eight analysis domains in twenty waves, driven by <strong>Kimi</strong>: a low-cost, long-context model routed through the LiteLLM proxy, which is what makes a 69-agent sweep affordable to run while you sleep. It surfaced 1,258 raw issues, ranked them P0–P3, and synthesised them into a committed manifest and eight domain reports. That read half has its own write-up — the companion <a href="/documentation/multi-agent-audit/">Multi-Agent Audit</a> — and its method is a reusable artefact, the <a href="https://github.com/Roxabi/roxabi-plugins/blob/main/archived/playbooks/multi-agent-audit-playbook.md" rel="noopener">audit playbook</a>.</p>
         <p>A pile of 1,258 issues is not a plan. So <strong>Opus</strong> took the highest-severity findings — the <strong>P0</strong> and <strong>P1</strong> issues — and did the work that turns symptoms into a plan: it derived the <em>root causes</em> behind them. Not &ldquo;fix these two hundred lines&rdquo;, but &ldquo;these are the handful of structural causes those lines share&rdquo;.</p>
         <p>Those root causes became epic <strong>#1662</strong> — 22 actionable findings. The epic was decomposed into leaf tasks, and the leaves were wired together with native GitHub <strong><code>blocked_by</code></strong> edges into a dependency graph: where two fixes touched the same file, one was marked blocked by the other; where footprints were disjoint, no edge. That graph <em>is</em> the schedule.</p>
         <figure class="doc-figure">
@@ -105,7 +105,7 @@
       <div class="titre" id="sec-3">
         <span class="label">03</span>
         <h2>The Harness</h2>
-        <p>The schedule is data; the harness is the engine that executes it. <a href="https://github.com/Roxabi/roxabi-factory/blob/staging/artifacts/plans/epic-1662-wave.mjs" rel="noopener"><code>epic-1662-wave.mjs</code></a> is a <strong>Workflow script</strong> — deterministic JavaScript control flow (loops, fan-out, conditionals) wrapped around model-driven <code>agent()</code> calls. Each invocation runs exactly <strong>one dependency-wave</strong> of leaves and, deliberately, <strong>does not merge</strong> — merging is the main loop's job. That split is what lets each wave's dependents branch from an already-merged base.</p>
+        <p>The schedule is data; the harness is the engine that executes it. <a href="https://github.com/Roxabi/roxabi-factory/blob/54b41f6e535f412499090f2f617fa716ae16f990/artifacts/plans/epic-1662-wave.mjs" rel="noopener"><code>epic-1662-wave.mjs</code></a> is a <strong>Workflow script</strong> — deterministic JavaScript control flow (loops, fan-out, conditionals) wrapped around model-driven <code>agent()</code> calls. Each invocation runs exactly <strong>one dependency-wave</strong> of leaves and, deliberately, <strong>does not merge</strong> — merging is the main loop's job. That split is what lets each wave's dependents branch from an already-merged base.</p>
         <p>Inside, every leaf runs the same pipeline, adapted to its size.</p>
         <figure class="doc-figure">
           <svg viewBox="0 0 760 444" role="img" aria-label="The per-issue pipeline inside the harness: implement (small issues get one agent, large ones are planned, sub-implemented in parallel, then integrated), open a PR with a decision trace, then a review-validate-fix loop of at most two rounds, deferring any residual to a sibling issue, before handing off to the main loop which merges." style="width:100%;height:auto">
@@ -293,7 +293,7 @@
         </div>
 
         <h3 style="margin-top:var(--s-xl)">How many agents per issue?</h3>
-        <p>The run was never <em>thirty</em> agents — that was the count of top-level <code>/dev</code> invocations. The real fan-out is the per-issue pipeline (§4) spawning a fresh sub-agent at every step, and the heavy steps fanning out again. Read straight off <a href="https://github.com/Roxabi/roxabi-factory/blob/staging/artifacts/plans/epic-1662-wave.mjs" rel="noopener"><code>epic-1662-wave.mjs</code></a>:</p>
+        <p>The run was never <em>thirty</em> agents — that was the count of top-level <code>/dev</code> invocations. The real fan-out is the per-issue pipeline (§4) spawning a fresh sub-agent at every step, and the heavy steps fanning out again. Read straight off <a href="https://github.com/Roxabi/roxabi-factory/blob/54b41f6e535f412499090f2f617fa716ae16f990/artifacts/plans/epic-1662-wave.mjs" rel="noopener"><code>epic-1662-wave.mjs</code></a>:</p>
         <div class="tbl-wrap">
           <table class="data-table">
             <thead><tr><th>Step (§4)</th><th>Agents, one round</th><th>Note</th></tr></thead>
@@ -373,12 +373,12 @@
             <thead><tr><th>Artefact</th><th>What it is</th></tr></thead>
             <tbody>
               <tr><td><a href="https://github.com/Roxabi/roxabi-factory/issues/1662" rel="noopener">Epic #1662</a></td><td>the 22-finding epic (closed)</td></tr>
-              <tr><td><a href="https://github.com/Roxabi/roxabi-factory/blob/staging/artifacts/plans/epic-1662-wave.mjs" rel="noopener"><code>epic-1662-wave.mjs</code></a></td><td>the workflow harness (§3)</td></tr>
-              <tr><td><a href="https://github.com/Roxabi/roxabi-factory/blob/staging/artifacts/plans/epic-1662-ledger.md" rel="noopener"><code>epic-1662-ledger.md</code></a></td><td>execution ledger (single source of truth)</td></tr>
-              <tr><td><a href="https://github.com/Roxabi/roxabi-factory/blob/staging/artifacts/audits/2026-06-02-quality-audit/AUDIT-SUMMARY.md" rel="noopener"><code>AUDIT-SUMMARY.md</code></a></td><td>the deep-audit final report</td></tr>
-              <tr><td><a href="https://github.com/Roxabi/roxabi-factory/blob/staging/artifacts/audits/2026-06-02-quality-audit/REMEDIATION-RECAP.md" rel="noopener"><code>REMEDIATION-RECAP.md</code></a></td><td>the retrospective this doc distils</td></tr>
-              <tr><td><a href="https://github.com/Roxabi/roxabi-plugins/blob/staging/playbooks/multi-agent-audit-playbook.md" rel="noopener">multi-agent audit playbook</a></td><td>the reusable audit methodology</td></tr>
-              <tr><td><a href="https://github.com/Roxabi/roxabi-factory/blob/staging/docs/playbooks/quality-debt-pipeline.md" rel="noopener">quality-debt pipeline playbook</a></td><td>the standing debt-scanner how-to</td></tr>
+              <tr><td><a href="https://github.com/Roxabi/roxabi-factory/blob/54b41f6e535f412499090f2f617fa716ae16f990/artifacts/plans/epic-1662-wave.mjs" rel="noopener"><code>epic-1662-wave.mjs</code></a></td><td>the workflow harness (§3)</td></tr>
+              <tr><td><a href="https://github.com/Roxabi/roxabi-factory/blob/54b41f6e535f412499090f2f617fa716ae16f990/artifacts/plans/epic-1662-ledger.md" rel="noopener"><code>epic-1662-ledger.md</code></a></td><td>execution ledger (single source of truth)</td></tr>
+              <tr><td><a href="https://github.com/Roxabi/roxabi-factory/blob/54b41f6e535f412499090f2f617fa716ae16f990/artifacts/audits/2026-06-02-quality-audit/AUDIT-SUMMARY.md" rel="noopener"><code>AUDIT-SUMMARY.md</code></a></td><td>the deep-audit final report</td></tr>
+              <tr><td><a href="https://github.com/Roxabi/roxabi-factory/blob/54b41f6e535f412499090f2f617fa716ae16f990/artifacts/audits/2026-06-02-quality-audit/REMEDIATION-RECAP.md" rel="noopener"><code>REMEDIATION-RECAP.md</code></a></td><td>the retrospective this doc distils</td></tr>
+              <tr><td><a href="https://github.com/Roxabi/roxabi-plugins/blob/main/archived/playbooks/multi-agent-audit-playbook.md" rel="noopener">multi-agent audit playbook</a></td><td>the reusable audit methodology</td></tr>
+              <tr><td><a href="https://github.com/Roxabi/roxabi-factory/blob/54b41f6e535f412499090f2f617fa716ae16f990/docs/playbooks/quality-debt-pipeline.md" rel="noopener">quality-debt pipeline playbook</a></td><td>the standing debt-scanner how-to</td></tr>
             </tbody>
           </table>
         </div>
